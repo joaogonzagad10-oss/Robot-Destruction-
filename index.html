@@ -424,15 +424,10 @@ G.anims=G.anims||{own:['walk','arm'],in:'walk',win:'arm'};
 let F=null;const In={l:0,r:0,crouch:0,guard:0};
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function tone(f1,f2,d,type,vol){if(!s.snd)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.type=type||'square';o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);v.gain.setValueAtTime(vol||.1,n);v.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(v).connect(ac.destination);o.start();o.stop(n+d)}catch(e){}}
-/* queda: cambaleia, é arremessado girando, bate no chão e quica */
-function fallPose(q,k){const f=q.fall,d=q.dir;let rot,up=0,back=0;
-if(f<.3){const u=f/.3;rot=Math.sin(u*12)*.12+u*.2;up=-22*u}
-else if(f<.72){const u=(f-.3)/.42;rot=.2+u*u*1.5;up=-22*(1-u)+Math.sin(u*3.14)*120;back=u*80}
-else{const u=(f-.72)/.28;rot=1.7-Math.min(1,u*2.5)*.18;up=Math.abs(Math.sin(u*6.28))*30*(1-u);back=80+u*14}
-g.translate(-d*back*k,-up*k);g.translate(0,-70*k);g.rotate(-d*rot);g.translate(0,70*k-Math.min(1,rot/1.5)*30*k)}
+/* queda: cambaleia, cai de joelhos e desaba de costas no chão */
 function fallFx(q,x,fl,k){const f=q.fall,d=q.dir;g.save();
-if(f<.45)fx2(x-d*20*k,fl-345*k,'✶ ✦ ✶','#ffe060',20);
-if(f>.72){const u=(f-.72)/.28,cx=x-d*190*k;
+if(f<.3)fx2(x-d*20*k,fl-345*k,'✶ ✦ ✶','#ffe060',20);
+if(f>.72){const u=(f-.72)/.28,cx=x-d*70*k;
 if(u<1){g.strokeStyle=`rgba(255,240,200,${1-u})`;g.lineWidth=5;g.beginPath();g.ellipse(cx,fl,(60+u*220)*k,(10+u*30)*k,0,0,7);g.stroke();
 for(let i=0;i<14;i++){const sx=Math.cos(i*.45)*(40+u*190);g.fillStyle=`rgba(190,170,140,${(1-u)*.8})`;g.beginPath();g.arc(cx+sx*k,fl-(Math.abs(Math.sin(i*2.1))*70*u+8)*k,(12+u*24)*k,0,7);g.fill()}
 for(let i=0;i<16;i++){g.fillStyle=i%2?'#ffd23a':'#fff';g.fillRect(cx+Math.cos(i*1.7)*u*170*k,fl-(Math.abs(Math.sin(i*1.7))*u*200-u*u*130)*k,4,4)}}
@@ -764,6 +759,14 @@ if(m==='jump'){const u=Math.abs(Math.sin(time*5));P.hy=94+u*44;P.a=.2*(1-u);P.af
 if(m==='dance'){P.hx=c2*20;P.hy=122+Math.abs(c2)*14;P.a=c2*.16;P.af=[40,-50-c2*50];P.ab=[10,-50+c2*50];P.ff=[36,Math.max(0,c2)*24];P.fb=[-34,Math.max(0,-c2)*24]}
 if(m==='spin'||m==='works'){P.af=[50,-84];P.ab=[-36,-84]}
 if(m==='beat'){P.a=-.08;P.hd=-.2;P.af=[14+Math.max(0,c2)*26,18];P.ab=[46+Math.max(0,-c2)*26,18]}}
+if(q.fall>0){const f=q.fall,K=[[0,{hy:136,a:.09,hd:0,hx:0,ff:[36,0],fb:[-34,0],af:[50,6],ab:[58,-8]}],
+[.28,{hy:120,a:-.3,hd:-.4,hx:-14,ff:[44,0],fb:[-30,0],af:[20,70],ab:[-20,70]}],
+[.55,{hy:66,a:.42,hd:.5,hx:-6,ff:[30,0],fb:[-70,0],af:[26,88],ab:[6,90]}],
+[.76,{hy:24,a:-1.52,hd:-.25,hx:-20,ff:[96,34],fb:[118,4],af:[-30,-60],ab:[20,-50]}],
+[.86,{hy:36,a:-1.45,hd:.2,hx:-20,ff:[100,60],fb:[120,20],af:[-50,-20],ab:[10,-10]}],
+[1,{hy:22,a:-1.56,hd:-.15,hx:-20,ff:[82,50],fb:[128,0],af:[-72,20],ab:[46,24]}]];
+let n=1;while(n<K.length-1&&f>K[n][0])n++;const [t0,A0]=K[n-1],[t1,A1]=K[n],u=clamp((f-t0)/(t1-t0),0,1);
+for(const key in A1)P[key]=Array.isArray(A1[key])?[A0[key][0]+(A1[key][0]-A0[key][0])*u,A0[key][1]+(A1[key][1]-A0[key][1])*u]:A0[key]+(A1[key]-A0[key])*u;return q.pose=P}
 /* transição suave entre as poses */
 const B=q.pose||(q.pose=P),f=Math.min(1,FDT*20);for(const key in P){if(Array.isArray(P[key]))B[key]=[B[key][0]+(P[key][0]-B[key][0])*f,B[key][1]+(P[key][1]-B[key][1])*f];else B[key]+=(P[key]-B[key])*f}return B}
 const partLook=i=>{const h=tint(i),L2=i.look;return{pal:h!==undefined?HUE[h].slice(1):L2?L2.pal:i.old?OLD:PAL[i.r],eye:L2?L2.eye:i.old?'#ffb545':i.r?RA[i.r][2]:'#8fe8ff',old:i.old,hp:i.hp,v:i.v||0,deco:L2&&L2.deco}};
@@ -796,7 +799,7 @@ function cheer(v){noise(1.6,700,1100,v*.16*s.vc,'bandpass',.35)}
 function crowdTick(){const on=scene==='fight'&&s.snd&&s.vc>0;if(on&&!crowdN){try{actx();const o=ac.createBufferSource(),fl=ac.createBiquadFilter(),v=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();o.buffer=nbuf;o.loop=true;fl.type='bandpass';fl.frequency.value=480;fl.Q.value=.7;v.gain.value=.045*s.vc;l.frequency.value=.35;lg.gain.value=.015*s.vc;l.connect(lg).connect(v.gain);o.connect(fl).connect(v).connect(ac.destination);o.start();l.start();crowdN=[o,l]}catch(e){}}else if(!on&&crowdN){crowdN.forEach(q=>q.stop());crowdN=null}}
 /* ===== luta: desenho e entradas ===== */
 function drawBot(q,x,fl,k,o={}){const P=poseFor(q,o);g.save();g.fillStyle='#0008';g.beginPath();g.ellipse(x,fl,75*k,9*k,0,0,7);g.fill();g.translate(x,fl-(q.y+(o.y||0))*k);
-if(q.fall)fallPose(q,k);g.scale(q.dir*(o.flip===undefined?1:o.flip)*k,k);if(o.alpha!==undefined)g.globalAlpha=o.alpha;rig(g,q.look,P);g.restore();
+g.scale(q.dir*(o.flip===undefined?1:o.flip)*k,k);if(o.alpha!==undefined)g.globalAlpha=o.alpha;rig(g,q.look,P);g.restore();
 if(q.fall)fallFx(q,x,fl,k);
 if(q.flash>0)dot(x+q.dir*10*k,fl-(q.y+(q.crouch?100:170))*k,14*k,'#ffffffcc');if(q.stun>.5)fx2(x,fl-330*k,'✶ ✶','#ffe060',18)}
 function ropes(fl,x0,x1){['#c43c3c','#dfe5ee','#3167c4'].forEach((c2,i)=>{g.strokeStyle=c2;g.lineWidth=3;g.beginPath();g.moveTo(x0,fl-H*(.29-i*.085));g.lineTo(x1,fl-H*(.29-i*.085));g.stroke()})}
@@ -1518,10 +1521,10 @@ F.fx.push({sk:'debris',l:1.8,max:1.8,x:b.x,y:HY[t],dir:-b.dir,part:t,c:b.look[t]
 const sk0=skDraw;window.skDraw=(p,k,fl)=>{if(p.sk!=='debris')return sk0(p,k,fl);const u=p.max-p.l;g.save();g.globalAlpha=Math.min(1,p.l*2);
 for(let i=0;i<6;i++){const x=p.x+p.dir*(60+i*45)*u,y=Math.max(8,p.y+(260+i*50)*u-700*u*u);g.save();g.translate(W/2+x*k,fl-y*k);g.rotate(y>8?u*(6+i)*p.dir:i);const z=(i?9:24)*k*1.5;g.fillStyle=i%2?'#59657c':p.c;g.strokeStyle='#05060a';g.lineWidth=2;g.beginPath();g.moveTo(-z,-z*.4);g.lineTo(z*.6,-z*.7);g.lineTo(z,z*.5);g.lineTo(-z*.5,z*.6);g.closePath();g.fill();g.stroke();g.restore()}
 for(let i=0;i<14;i++){g.fillStyle=i%3?'#ffd23a':'#fff';g.fillRect(W/2+(p.x+Math.cos(i*2.4)*u*260)*k,fl-(p.y+Math.sin(i*2.4)*u*260-200*u*u)*k,4,4)}g.restore()};
-/* fumaça nas peças quebradas e placar */
+/* fumaça nas peças quebradas */
 const fd0=fightDraw;window.fightDraw=()=>{fd0();if(!F||F.train||F.ph!=='fight')return;const k=(F.avatar?H*.38:H*.56)/320,fl=F.avatar?H*.54:H*.78;
 for(const q of [F.me,F.him])for(const t in q.broken||{})for(let i=0;i<4;i++){const v=(time*.8+i/4)%1;g.fillStyle=`rgba(60,60,70,${(1-v)*.6})`;g.beginPath();g.arc(W/2+(q.x+Math.sin(i*5+time)*14)*k,fl-(HY[t]+v*90+q.y)*k,(6+v*16)*k,0,7);g.fill()}
-const s=F.sc||[0,0];fx2(W/2,64,'🏆 '+s[0]+' × '+s[1],'#fff',15)};
+};
 /* espólio: o que quebra, o que o vencedor leva */
 window.spoils=won=>{const me=F.me,out={broke:[],taken:[]};init(me);
 for(const t of T){const i=G.eq[t];if(!i)continue;const lost=(me.start[t]||0)-(me.parts[t]||0);i.hp=me.broken[t]?0:Math.max(1,Math.round(i.hp-lost*.3))}
