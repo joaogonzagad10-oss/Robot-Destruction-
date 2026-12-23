@@ -769,7 +769,7 @@ let n=1;while(n<K.length-1&&f>K[n][0])n++;const [t0,A0]=K[n-1],[t1,A1]=K[n],u=cl
 for(const key in A1)P[key]=Array.isArray(A1[key])?[A0[key][0]+(A1[key][0]-A0[key][0])*u,A0[key][1]+(A1[key][1]-A0[key][1])*u]:A0[key]+(A1[key]-A0[key])*u;return q.pose=P}
 /* transição suave entre as poses */
 const B=q.pose||(q.pose=P),f=Math.min(1,FDT*20);for(const key in P){if(Array.isArray(P[key]))B[key]=[B[key][0]+(P[key][0]-B[key][0])*f,B[key][1]+(P[key][1]-B[key][1])*f];else B[key]+=(P[key]-B[key])*f}return B}
-const partLook=i=>{const h=tint(i),L2=i.look;return{pal:h!==undefined?HUE[h].slice(1):L2?L2.pal:i.old?OLD:PAL[i.r],eye:L2?L2.eye:i.old?'#ffb545':i.r?RA[i.r][2]:'#8fe8ff',old:i.old,hp:i.hp,v:i.v||0,deco:L2&&L2.deco}};
+const partLook=i=>{const h=tint(i),L2=i.look;return{pal:h!==undefined?HUE[h].slice(1):L2?L2.pal:i.old?OLD:PAL[i.r],eye:L2?L2.eye:i.old?'#ffb545':i.r?RA[i.r][2]:'#8fe8ff',old:i.old,hp:i.hp,dmg:i.hp<(i.old?45:80)?1:0,v:i.v||0,deco:L2&&L2.deco}};
 const myLook=()=>{const o={};for(const t of ['head','body','arm','legs'])if(G.eq[t])o[t]=partLook(G.eq[t]);return o};
 const foeLook=f=>{const q=t=>({pal:f.paint,eye:f.eye,hp:100,v:FV(f.n,t),deco:f.n});return{head:q('head'),body:q('body'),arm:q('arm'),legs:q('legs'),deco:f.n}};
 function build(){}
@@ -1512,16 +1512,16 @@ window.playExtra=r=>{o.playExtra(r);const b=[...r.querySelectorAll('button')].fi
 </script>
 <script>/* ===== peças quebrando, melhor de 3, espólio ===== */
 (()=>{const T=['head','body','arm','legs'],NM={head:'CABEÇA',body:'CORPO',arm:'BRAÇO',legs:'PERNAS'},HY={head:300,body:200,arm:210,legs:80};
-window.syncParts=q=>{if(!q.parts)return;for(const t in q.parts){const p=q.look[t];if(!p)continue;p.hp=Math.max(5,Math.round(q.parts[t]));p.gone=q.lost===t?1:0;p.dmg=q.parts[t]<q.start[t]-22?1:0}};
+window.syncParts=q=>{if(!q.parts)return;for(const t in q.parts){const p=q.look[t];if(!p)continue;p.hp=Math.max(5,Math.round(q.parts[t]));p.gone=q.lost===t?1:0;p.dmg=q.parts[t]<(p.old?45:80)?1:0}};
 const init=q=>{if(!q.parts){q.parts={};q.broken={};for(const t of T)if(q.look[t])q.parts[t]=q.look[t].hp||100;q.start=Object.assign({},q.parts)}};
 const hit0=hit;window.hit=(a,b,dmg,low,opt)=>{if(F.train)return hit0(a,b,dmg,low,opt);init(a);init(b);const h=b.hp;hit0(a,b,dmg,low,opt);const d=h-b.hp;if(d<=0)return;
-const r=Math.random(),t=low?'legs':r<.25?'head':r<.7?'body':'arm';if(!(t in b.parts)||b.broken[t])return;const was=b.start[t]-b.parts[t];b.parts[t]-=d/b.max*260;const now=b.start[t]-b.parts[t];
-if([22,55].some(n=>was<n&&now>=n))F.fx.push({sk:'debris',small:1,l:1.2,max:1.2,x:b.x,y:HY[t],dir:-b.dir,c:b.look[t].pal[2]||'#aab'});
+const r=Math.random(),t=low?'legs':r<.25?'head':r<.7?'body':'arm';if(!(t in b.parts)||b.broken[t])return;const was=b.start[t]-b.parts[t];b.parts[t]-=d/b.max*95;const now=b.start[t]-b.parts[t];
+if([18,42].some(n=>was<n&&now>=n))F.fx.push({sk:'debris',small:1,l:1.2,max:1.2,x:b.x,y:HY[t],dir:-b.dir,c:b.look[t].pal[2]||'#aab'});
 if(b.parts[t]<=0){b.parts[t]=0;b.broken[t]=1;const f=b.fx;if(t==='arm')f.dmg*=.7;if(t==='legs'){f.mv*=.6;f.jump*=.75}if(t==='head')f.w*=1.3;if(t==='body')f.en*=.6;
 F.fx.push({sk:'debris',l:1.8,max:1.8,x:b.x,y:HY[t],dir:-b.dir,part:t,c:b.look[t].pal[2]||'#aab'});fx(b.x,370,NM[t]+' QUEBROU!','#ff8a3d');sfx('fall')}syncParts(b)};
 /* sem vida e muito batida: a peça sai e não levanta mais */
-const kn0=knock;window.knock=q=>{kn0(q);if(F.train)return;init(q);const t=['head','arm','legs'].filter(t=>t in q.parts&&q.start[t]-q.parts[t]>=55).sort((a,b)=>q.parts[a]-q.parts[b])[0];if(!t)return;
-q.lost=t;syncParts(q);Object.assign(F.count,{up:99,need:1e9,t:7});F.fx.push({sk:'part',part:t,who:q,l:60,max:60,x:q.x,dir:-q.dir});fx(q.x,390,'ARRANCOU '+(t==='arm'?'O BRAÇO!':t==='head'?'A CABEÇA!':'A PERNA!'),'#ff5348');sfx('fall');ui()};
+const kn0=knock;window.knock=q=>{kn0(q);if(F.train)return;init(q);const t=['head','arm','legs'].filter(t=>t in q.parts&&q.start[t]-q.parts[t]>=42).sort((a,b)=>q.parts[a]-q.parts[b])[0];if(!t)return;
+q.lost=t;syncParts(q);Object.assign(F.count,{up:99,need:1e9});F.fx.push({sk:'part',part:t,who:q,l:60,max:60,x:q.x,dir:-q.dir});fx(q.x,390,'ARRANCOU '+(t==='arm'?'O BRAÇO!':t==='head'?'A CABEÇA!':'A PERNA!'),'#ff5348');sfx('fall');ui()};
 const ph0=phase;window.phase=p=>{if(p==='fight'&&F&&F.net!=='guest')for(const q of [F.me,F.him]){q.lost=0;syncParts(q)}ph0(p)};
 const sk0=skDraw;window.skDraw=(p,k,fl)=>{if(p.sk==='part'){const q=p.who,pt=q.look[p.part],t=p.max-p.l,u=Math.min(1,t/1.3),C={head:[9,-250],arm:[48,-190],legs:[18,-75]}[p.part],rest={head:28,arm:22,legs:20}[p.part];
 const h=t<.6?C[1]*-1*(1-t/.6)+rest*(t/.6)+Math.sin(t/.6*3.14)*110:t<1?rest+Math.sin((t-.6)/.4*3.14)*70:t<1.3?rest+Math.sin((t-1)/.3*3.14)*24:rest;
@@ -1536,7 +1536,7 @@ for(const q of [F.me,F.him])for(const t in q.broken||{})for(let i=0;i<4;i++){con
 };
 /* espólio: o que quebra, o que o vencedor leva */
 window.spoils=won=>{const me=F.me,out={broke:[],taken:[]};init(me);
-for(const t of T){const i=G.eq[t];if(!i)continue;const lost=(me.start[t]||0)-(me.parts[t]||0);i.hp=me.broken[t]?0:Math.max(1,Math.round(i.hp-lost*.3))}
+for(const t of T){const i=G.eq[t];if(!i)continue;i.hp=me.broken[t]?0:Math.max(1,Math.min(i.hp,Math.round(me.parts[t])))}
 if(!won){const eq=T.filter(t=>G.eq[t]).sort(()=>Math.random()-.5);
 if(!eq.some(t=>G.eq[t].hp<=0)&&eq.length)G.eq[eq[eq.length-1]].hp=0;
 const give=eq.filter(t=>G.eq[t].hp>0).slice(0,Math.random()<.4?2:1);
@@ -1550,7 +1550,7 @@ window.spoilsBox=sp=>{const d=el('div','','');if(!sp)return d;if(sp.broke.length
 const put0=put;window.put=i=>{if(i.hp<=0){alert('Essa peça está com 0%. Conserte antes de usar.');return}put0(i)};
 /* melhor de 3 */
 const fin=finish;window.finish=(won,ko)=>{if(!F||F.train||F.result)return fin(won,ko);F.sc=F.sc||[0,0];F.sc[won?0:1]++;
-if(Math.max(...F.sc)<2){F.count=null;F.later=[];for(const q of [F.me,F.him])Object.assign(q,{hp:q.max,down:0,fall:0,kd:0,atk:null});F.ph='break';F.brk=0;F.say=(won?'Round seu! ':'Round dele! ')+F.sc[0]+' × '+F.sc[1];tone(300,700,.5,'sawtooth');ui();return}
+if(F.sc[0]+F.sc[1]<3){F.count=null;F.later=[];for(const q of [F.me,F.him])Object.assign(q,{hp:q.max,down:0,fall:0,kd:0,atk:null});F.ph='break';F.brk=0;F.say=(won?'Round seu! ':'Round dele! ')+F.sc[0]+' × '+F.sc[1];tone(300,700,.5,'sawtooth');ui();return}
 if(F.net)return fin(won,ko);
 const F0=F,hp={};for(const t of T)if(G.eq[t])hp[t]=G.eq[t].hp;fin(won,ko);for(const t in hp)if(G.eq[t])G.eq[t].hp=hp[t];F0.result.sp=spoils(won);save();ui()};
 const ui0=fightUi;window.fightUi=w=>{ui0(w);if(F&&F.me.lost){const g0=w.querySelector('.getup');g0&&g0.remove()}if(!F||F.net||F.train||F.ph!=='end')return;const box=w.querySelector('.end');if(!box)return;box.append(spoilsBox(F.result.sp));if(!F.result.won)box.append(el('button','play','🔁 Revanche',()=>{if(ready()){F=null;startFight()}else{F=null;go('play')}}))};
