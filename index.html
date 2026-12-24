@@ -108,7 +108,7 @@ p{margin:0;line-height:1.35}
 <button class="play" id="play"><b data-t="play"></b><small>🥊</small></button>
 <button id="create"><b data-t="create"></b><small>🔧</small></button>
 <button id="set"><b data-t="settings"></b><small>⚙</small></button>
-<footer>v0.19.0</footer>
+<footer>v0.19.1</footer>
 </nav>
 </main>
 <div id="ws" hidden></div>
@@ -363,7 +363,7 @@ const EYES=['#ff4a3a','#ffb224','#35d8ff','#7dff6a','#d77bff','#ffffff'];
 function foe(n){const lvl=Math.min(4,Math.floor((n-1)/4)),h=(n*137)%360,dark=n%4===0;
 const paint=dark?[`hsl(${h},12%,55%)`,`hsl(${h},12%,18%)`,`hsl(${h},12%,32%)`,'#07080b']:[`hsl(${h},80%,80%)`,`hsl(${h},68%,33%)`,`hsl(${h},72%,55%)`,`hsl(${h},70%,8%)`];
 const k=n-1,v=(a,b)=>a+(n*b)%9;
-const nk=[0,1,0,1,2][(n-1)%5]+(lvl>=2?1:0),keys=Object.keys(SKILL);
+const nk=[0,1,0,1,2][(n-1)%5]+(lvl>=2?1:0),keys=Object.keys(SKILL).filter(q=>!['gun','drill','star','missile','plasma','hook','bomb','tesla','poison','rush'].includes(q));
 return{n,lvl,paint,skills:[0,1,2].slice(0,nk).map(j=>keys[(n+j*2)%keys.length]),eye:EYES[n%6],name:N1[k%12]+' '+N2[k%11]+(k>=132?' '+(Math.floor(k/132)+1):''),
 res:v(30+lvl*22,7),str:v(14+lvl*20,5),spd:v(12+lvl*9,4)}}
 /* chamado pela luta (próxima versão): troca o derrotado por um robô novo */
@@ -1412,7 +1412,7 @@ const o=pv&&pv.w?{[pv.s]:pv.id}:null;human(W/2,H*.97,H*.5/300,{},outfit(o,false)
 Object.assign(VN,{head:['','Cúpula','Bloco','Falcão','Ouriço','Cunha','Touro','Serra','Ciclope','Rei','Tubarão','Dragão'],body:['','Barril','Tanque','Lâmina','Ouriço','Turbina','Fortaleza','Reator','Costelas','Motor V8'],arm:['','Martelo','Garra','Canhão','Katana','Motosserra','Maça','Machado','Broca','Pinça'],legs:['','Pistão','Tanque','Lâmina','Ouriço','Corredor','Roda','Colosso','Raptor','Foguete']});
 {const R=[2,3,3,4,3,4,2,4];for(let v=4;v<=11;v++)CAT.push({t:'head',r:R[v-4],v});for(let v=4;v<=9;v++)for(const t of ['body','arm','legs'])CAT.push({t,r:[2,3,3,4,2,4][v-4],v})}
 const XBASE={head:[0,3,2,1,2,1,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],body:[1,2,2,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],arm:[0,1,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],legs:[1,3,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};
-const FV=(n,t)=>t==='head'?12+(n*4+1)%15:t==='body'?10+(n*7+2)%15:t==='arm'?10+(n*4+1)%15:10+(n*2+3)%15;
+const FV=(n,t)=>{const S=[[0,14,10,8],[1,8,3,0],[2,4,4,13],[3,9,11,3],[4,0,2,12],[5,2,12,4],[6,5,7,7],[7,3,6,4],[8,7,5,2],[10,6,13,11],[11,12,0,6],[12,11,8,10],[13,10,9,5],[14,1,1,1],[9,13,14,14]][n%15];return t==='head'?12+S[0]:t==='body'?10+S[1]:t==='arm'?10+S[2]:10+S[3]};
 /* ---- 0.13.0: pessoa de lado, rosto melhor ---- */
 function human(x,y,k,P,S){S=S||outfit(null,true);g.save();g.translate(x,y);g.scale(k*(S.flip?-1:1),k);g.lineCap=g.lineJoin='round';
 const skin=S.skin,sk2=S.sk2,top=S.top,bot=S.bot,sh2=S.shoe,hr=S.hair;
@@ -1498,18 +1498,25 @@ const o=pv&&pv.w?{[pv.s]:pv.id}:null;human(W/2,H*.97,H*.5/300,stand(),outfit(o,f
 /* habilidades novas: nome, ícone, recarga, descrição */
 const NS={gun:['Metralhadora','Machine gun','🔫',7,'Rajada de longe, tira pouco (agache)'],drill:['Britadeira','Drill shots','🔩',8,'Dispara brocas de longe'],missile:['Mísseis','Missiles','🎯',11,'Dois mísseis de longe (pule!)'],star:['Shuriken','Shuriken','✴️',6,'Três lâminas rápidas'],plasma:['Bola de plasma','Plasma ball','🔮',11,'Bola lenta e forte'],hook:['Gancho','Hook','🪝',9,'Puxa o inimigo pra perto'],bomb:['Bomba','Bomb','💣',13,'Explode onde o inimigo está (saia!)'],tesla:['Corrente elétrica','Chain shock','⚡',12,'Três choques que travam'],poison:['Veneno','Poison','☠️',13,'Tira vida aos poucos'],rush:['Fúria de socos','Punch rush','👊',10,'Cinco socos seguidos de perto']};
 for(const k in NS){const [pt,en,ic,cd,d]=NS[k];SKILL[k]=[pt,en,ic];SKD[k]=[d,d];IC[k]=sv(`<text x="24" y="37" font-size="34" text-anchor="middle" stroke="none">${ic}</text>`)}
-const shots=(q,o,kind,n,gap,dmg,opt={})=>{for(let i=0;i<n;i++)later(i*gap,()=>{vis(kind,.25,{x:q.x+q.dir*80,x2:o.x,y:opt.y||200+(i%3-1)*14});sfx('punch');later(.22,()=>hit(q,o,dmg,0,Object.assign({ranged:true},opt)))})};
+const tip=(q,o)=>q.x+q.dir*Math.min(195,Math.max(40,Math.abs(o.x-q.x)-20)),flash=(q,o)=>{vis('mz',.09,{x:tip(q,o),y:222,dir:q.dir})},shots=(q,o,kind,n,gap,dmg,opt={})=>{for(let i=0;i<n;i++)later(.14+i*gap,()=>{flash(q,o);vis(kind,.25,{x:tip(q,o),x2:o.x,y:222+(i%3-1)*7});sfx('punch');later(.22,()=>hit(q,o,dmg,0,Object.assign({ranged:true},opt)))})};
 const A={gun:(q,o)=>shots(q,o,'bullet',8,.09,2+q.str*.035),drill:(q,o)=>shots(q,o,'bolt',5,.14,3+q.str*.05),star:(q,o)=>shots(q,o,'shuri',3,.16,4+q.str*.07),
-missile:(q,o)=>{for(let i=0;i<2;i++)later(i*.3,()=>{vis('rocket',.55,{x:q.x+q.dir*60,x2:o.x});sfx('jump');later(.52,()=>{vis('boom',.35,{x:o.x,y:120});if(o.y>60)fx(o.x,230,'PULOU!','#cfd8e4');else hit(q,o,8+q.str*.16,1,{ranged:true,any:1})})})},
-plasma:(q,o)=>{vis('plasma',.75,{x:q.x+q.dir*70,x2:o.x});tone(200,700,.7,'sine',.15);later(.72,()=>{vis('boom',.35,{x:o.x,y:190});hit(q,o,15+q.str*.3,0,{ranged:true,any:1,stun:.3})})},
-hook:(q,o)=>{vis('hook',.55,{x:q.x+q.dir*60,x2:o.x});sfx('servo');later(.3,()=>{if(o.dodge>0||o.down)return fx(o.x,230,'ERROU','#cfd8e4');o.x=q.x+q.dir*130;hit(q,o,5+q.str*.1,0,{ranged:true,any:1,stun:.5})})},
-bomb:(q,o)=>{const x=o.x;vis('bomb',.9,{x:q.x,x2:x});later(.9,()=>{vis('boom',.5,{x,y:80});sfx('fall');if(Math.abs(o.x-x)<150)hit(q,o,18+q.str*.3,0,{ranged:true,any:1,stun:.5})})},
-tesla:(q,o)=>{for(let i=0;i<3;i++)later(i*.3,()=>{vis('zap',.22,{x:q.x+q.dir*60,x2:o.x});tone(1200,200,.2,'sawtooth',.1);hit(q,o,4+q.str*.08,0,{ranged:true,stun:.25})})},
-poison:(q,o)=>{vis('gas',2.6,{x:o.x});for(let i=1;i<=5;i++)later(i*.5,()=>hit(q,o,2+q.str*.04,0,{ranged:true,any:1}))},
+missile:(q,o)=>{for(let i=0;i<2;i++)later(.14+i*.3,()=>{flash(q,o);vis('rocket',.55,{x:tip(q,o),x2:o.x});sfx('jump');later(.52,()=>{vis('boom',.35,{x:o.x,y:120});if(o.y>60)fx(o.x,230,'PULOU!','#cfd8e4');else hit(q,o,8+q.str*.16,1,{ranged:true,any:1})})})},
+plasma:(q,o)=>{later(.14,()=>{flash(q,o);vis('plasma',.6,{x:tip(q,o),x2:o.x})});tone(200,700,.7,'sine',.15);later(.72,()=>{vis('boom',.35,{x:o.x,y:190});hit(q,o,15+q.str*.3,0,{ranged:true,any:1,stun:.3})})},
+hook:(q,o)=>{vis('hook',.55,{x:tip(q,o),x2:o.x});sfx('servo');later(.3,()=>{if(o.dodge>0||o.down)return fx(o.x,230,'ERROU','#cfd8e4');o.x=q.x+q.dir*130;hit(q,o,5+q.str*.1,0,{ranged:true,any:1,stun:.5})})},
+tesla:(q,o)=>{for(let i=0;i<3;i++)later(.14+i*.3,()=>{flash(q,o);vis('zap',.22,{x:tip(q,o),x2:o.x});tone(1200,200,.2,'sawtooth',.1);hit(q,o,4+q.str*.08,0,{ranged:true,stun:.25})})},
+poison:(q,o)=>{later(.14,()=>{flash(q,o);vis('spit',.3,{x:tip(q,o),x2:o.x})});later(.44,()=>vis('gas',2.3,{x:o.x}));for(let i=1;i<=5;i++)later(i*.5,()=>hit(q,o,2+q.str*.04,0,{ranged:true,any:1}))},
 rush:(q,o)=>{for(let i=0;i<5;i++)later(i*.13,()=>{if(q.stun>0||q.down)return;q.atk={t:.12,w:.12,end:.16,low:0,done:1,mul:1};sfx('punch');hit(q,o,3+q.str*.09,0,{})})}};
 for(const k in A)SKX[k]=(q,o)=>{q.cd[k]=NS[k][3];A[k](q,o)};
-const R={gun:2,drill:2,star:1,missile:3,plasma:3,hook:2,bomb:3,tesla:4,poison:3,rush:4};for(const k in R)CAT.push({t:'skill',r:R[k],k});
-const sk0=skDraw;skDraw=(p,k,fl)=>{const s=p.sk;if(!['bullet','bolt','shuri','rocket','boom','plasma','hook','bomb','zap','gas'].includes(s))return sk0(p,k,fl);const u=1-p.l/p.max,X=v=>W/2+v*k,Y=v=>fl-v*k,ci=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()},ln=(a,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();a.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()},d=Math.sign(p.x2-p.x)||1,x=X(p.x+(p.x2-p.x)*u);g.save();
+/* o braço da arma aponta pra frente enquanto atira */
+const WP={gun:1,drill:1,star:.75,missile:.8,plasma:.8,hook:.65,tesla:1,poison:.55,fire:.7,ice:.7};
+for(const k in WP){const f0=SKX[k];if(f0)SKX[k]=(q,o)=>{q.wp=WP[k];f0(q,o)}}
+const st0=step;step=dt=>{st0(dt);if(F)for(const q of [F.me,F.him])if(q&&q.wp>0)q.wp-=dt};
+const pf0=poseFor;poseFor=(q,o)=>{const P=pf0(q,o);if(q&&q.wp>0&&!q.down){const r=Math.sin(time*55)>0?7:0;P.af=[104-r,-6];P.a-=r*.004}return P};
+/* armas fazem parte do braço: não vendem como habilidade (devolve as compradas) */
+{let d=0;for(const i of [...G.bag])if(i.t==='skill'&&NS[i.k]){G.bag.splice(G.bag.indexOf(i),1);G.coins+=PRICE[i.r]||0;d=1}for(const s in G.eq){const i=G.eq[s];if(i&&i.t==='skill'&&NS[i.k]){delete G.eq[s];G.coins+=PRICE[i.r]||0;d=1}}if(d)save()}
+const sk0=skDraw;skDraw=(p,k,fl)=>{const s=p.sk;if(!['bullet','bolt','shuri','rocket','boom','plasma','hook','zap','gas','mz','spit'].includes(s))return sk0(p,k,fl);const u=1-p.l/p.max,X=v=>W/2+v*k,Y=v=>fl-v*k,ci=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()},ln=(a,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();a.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()},d=Math.sign(p.x2-p.x)||p.dir||1,x=X(p.x+(p.x2-p.x)*u);g.save();
+if(s==='mz'){const c=X(p.x),y=Y(p.y),n=p.dir;g.fillStyle='#ffd23a';g.beginPath();for(let i=0;i<10;i++){const r=(i%2?9:30-u*14)*k*1.4,a=i*.628;g.lineTo(c+Math.cos(a)*r*1.3,y+Math.sin(a)*r*.8)}g.closePath();g.fill();ci(c,y,9*k,'#fff');ci(c-n*(60+u*40)*k,y+u*u*120*k,4*k,'#e0a030')}
+if(s==='spit'){for(let i=0;i<4;i++)ci(x-d*i*16*k,Y(222-u*40),(15-i*3)*k,'#7ad020')}
 if(s==='bullet'){ln([[x-d*26*k,Y(p.y)],[x,Y(p.y)]],'#ffd23a',5*k*1.5);ci(x,Y(p.y),4*k*1.5,'#fff')}
 if(s==='bolt'){g.translate(x,Y(p.y));g.scale(d*k*1.5,k*1.5);g.fillStyle='#c3cddd';g.strokeStyle='#05060a';g.beginPath();g.moveTo(16,0);g.lineTo(-10,-9);g.lineTo(-10,9);g.closePath();g.fill();g.stroke()}
 if(s==='shuri'){g.translate(x,Y(p.y));g.rotate(time*30);g.fillStyle='#e4e8f0';g.beginPath();for(let i=0;i<8;i++){const r=(i%2?6:20)*k*1.4,a=i*.785;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill()}
@@ -1525,7 +1532,7 @@ g.restore()};
 const F_={res:(a)=>[{res:a},'resistência'],spd:(a)=>[{spd:a,mv:a},'velocidade'],str:(a)=>[{str:a},'força']};
 const e=(o,t)=>[o,t,t],H=[e({str:1.25,res:1.1},'Força de gorila e resistência'),e({dmg:1.2},'+20% de dano'),e({str:1.3,mv:.92},'Chifrada muito forte'),e({reach:55},'Enxerga longe: alcance maior'),e({spd:1.2,mv:1.2},'Lobo: mais rápido'),e({res:1.3},'+30% resistência'),e({en:1.6},'Energia volta mais rápido'),e({w:.82},'Soco mais rápido'),e({stun:.3},'Veneno: atordoa mais'),e({dmg:1.25,res:.95},'+25% de dano'),e({jump:1.35,res:1.12},'Pula alto e aguenta mais'),e({th:.2},'Quem bate se machuca'),e({coin:1.35},'+35% moedas na vitória'),e({str:1.2,spd:1.15},'Força e velocidade'),e({reach:40,en:1.3},'Alcance e energia')],
 B_=[e({th:.2,res:1.15},'Devolve dano e resiste'),e({en:1.7},'Muita energia'),e({res:1.35,mv:.9},'Casco forte'),e({w:.85,en:1.2},'Golpes mais rápidos'),e({res:1.4,mv:.88},'Armadura de besouro'),e({mv:1.3,jump:1.2},'Leve: corre e pula'),e({en:1.5,str:1.12},'Energia e força'),e({th:.3},'Radiação machuca quem bate'),e({str:1.3},'+30% força'),e({res:1.25,en:1.3},'Resistente e cheio de energia'),e({res:1.5,mv:.82},'Muito resistente, lento'),e({coin:1.3,str:1.15},'Moedas e força'),e({th:.18,mv:1.15},'Espinhosa e ágil'),e({stun:.3,en:1.2},'Som que atordoa'),e({dmg:1.22},'+22% de dano')],
-A_=[e({stun:.45},'Agarra: atordoa muito'),Object.assign(e({},'Arma: Corrente elétrica ⚡'),{s:'tesla'}),e({dmg:1.35,w:1.15},'Mordida dupla forte'),Object.assign(e({dmg:1.1},'Arma: Sopro de fogo 🐉'),{s:'fire'}),Object.assign(e({pierce:1},'Arma: Britadeira 🔩, fura defesa'),{s:'drill'}),Object.assign(e({},'Arma: Veneno ☠️'),{s:'poison'}),Object.assign(e({w:.85},'Arma: Shuriken ✴️'),{s:'star'}),Object.assign(e({},'Arma: Mísseis 🎯'),{s:'missile'}),Object.assign(e({reach:50},'Arma: Gancho 🪝'),{s:'hook'}),Object.assign(e({reach:40},'Arma: Congelar ❄️'),{s:'ice'}),Object.assign(e({dmg:1.15},'Arma: Fúria de socos 👊'),{s:'rush'}),Object.assign(e({},'Arma: Metralhadora 🔫'),{s:'gun'}),e({reach:55,dmg:1.2},'Foice: longe e forte'),Object.assign(e({},'Arma: Bola de plasma 🔮'),{s:'plasma'}),e({dmg:1.5,w:1.35},'Dano enorme, golpe lento')],
+A_=[e({stun:.45},'Agarra: atordoa muito'),Object.assign(e({},'Arma do braço: Corrente elétrica ⚡ (botão na luta)'),{s:'tesla'}),e({dmg:1.35,w:1.15},'Mordida dupla forte'),Object.assign(e({dmg:1.1},'Arma do braço: Sopro de fogo 🐉 (botão na luta)'),{s:'fire'}),Object.assign(e({pierce:1},'Arma do braço: Britadeira 🔩, fura defesa (botão na luta)'),{s:'drill'}),Object.assign(e({},'Arma do braço: Veneno ☠️ (botão na luta)'),{s:'poison'}),Object.assign(e({w:.85},'Arma do braço: Shuriken ✴️ (botão na luta)'),{s:'star'}),Object.assign(e({},'Arma do braço: Mísseis 🎯 (botão na luta)'),{s:'missile'}),Object.assign(e({reach:50},'Arma do braço: Gancho 🪝 (botão na luta)'),{s:'hook'}),Object.assign(e({reach:40},'Arma do braço: Congelar ❄️ (botão na luta)'),{s:'ice'}),Object.assign(e({dmg:1.15},'Arma do braço: Fúria de socos 👊 (botão na luta)'),{s:'rush'}),Object.assign(e({},'Arma do braço: Metralhadora 🔫 (botão na luta)'),{s:'gun'}),e({reach:55,dmg:1.2},'Foice: longe e forte'),Object.assign(e({},'Arma do braço: Bola de plasma 🔮 (botão na luta)'),{s:'plasma'}),e({dmg:1.5,w:1.35},'Dano enorme, golpe lento')],
 L_=[e({mv:1.2,str:1.15},'Garras: firme e forte'),e({mv:1.6,spd:1.4},'Corre como um raio'),e({jump:1.7},'Pulo de gafanhoto'),e({mv:2,spd:1.6},'Patins: muito veloz'),e({en:1.4,mv:1.15},'Energia e velocidade'),e({res:1.35},'+35% resistência'),e({mv:1.4,jump:1.2},'Ágil'),e({jump:1.8,mv:1.3},'Voa no pulo'),e({res:1.55,mv:.7,str:1.15},'Titã: tanque de guerra'),e({mv:1.5,spd:1.3},'Flutua rápido'),e({str:1.2,jump:1.3},'Força e pulo'),e({jump:1.5,res:1.15},'Pulo lunar'),e({mv:1.75,spd:1.45},'Lâminas velozes'),e({res:1.4,th:.12},'Esteira resistente'),e({mv:1.3,th:.18},'Espinhosa e rápida')];
 const DATA={head:[12,H],body:[10,B_],arm:[10,A_],legs:[10,L_]},RR=[1,2,2,3,1,2,3,1,3,2,3,2,4,4,4];
 const granted={};
@@ -1595,7 +1602,7 @@ close();prop={};const old=G.arena;G.arena=arena;
 F={f:{n:0,lvl:0,name:him.name,paint:['#888','#888','#888'],skills:him.skills},me,him,ph:'vs',t:0,round:1,time:60,fx:[],later:[],banner:0,say:'',ai:{},result:null,train:false,mode:'touch',quiet:0,net,stake,old,rin:{l:0,r:0,crouch:0,guard:0},snd:[],acc:0};
 scene='fight';$('modal').hidden=true;document.querySelector('main').hidden=true;$('ws').hidden=false;ui()}
 /* ---- rede na luta ---- */
-const KEYS=['x','y','vy','en','atk','dodge','stun','flash','cd','shield','turbo','down','fall','kd','hp','crouch','guard','move','dealt','taken','parts','broken','start','lost'];
+const KEYS=['x','y','vy','en','atk','dodge','stun','flash','cd','shield','turbo','down','fall','kd','hp','crouch','guard','move','dealt','taken','parts','broken','start','lost','wp'];
 const pack=q=>{const o={};for(const k of KEYS)o[k]=q[k];return o};
 const who=q=>q===F.me?1:q===F.him?2:0;
 function snapshot(){send({t:'s',sc:F.sc,a:pack(F.me),b:pack(F.him),ph:F.ph,T:F.t,round:F.round,time:F.time,banner:F.banner,say:F.say,snd:F.snd.splice(0),r:F.result&&{won:!F.result.won,ko:F.result.ko},count:F.count&&{w:who(F.count.who),n:F.count.n,push:F.count.push,need:F.count.need},fx:F.fx.map(p=>Object.assign({},p,p.who&&{who:who(p.who)},p.to&&{to:who(p.to)}))})}
