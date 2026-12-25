@@ -166,7 +166,7 @@ footer{letter-spacing:.12em;opacity:.8}
 <button class="play" id="play"><b data-t="play"></b><small>🥊</small></button>
 <button id="create"><b data-t="create"></b><small>🔧</small></button>
 <button id="set"><b data-t="settings"></b><small>⚙</small></button>
-<footer>v0.20.0</footer>
+<footer>v0.21.0</footer>
 </nav>
 </main>
 <div id="ws" hidden></div>
@@ -307,7 +307,7 @@ x.globalCompositeOperation='source-over';
 if(i.old&&p==='torso')[['#c0392b',100,150,60,185,112,215],['#2e86c1',135,155,190,180,150,220],['#d4ac0d',118,160,100,200,135,205],['#444',80,100,40,130,70,170]].forEach(([c2,a,b,d,e,f,h])=>{x.strokeStyle=c2;x.lineWidth=3;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(d,e,f,h);x.stroke();x.fillStyle='#e0a060';x.fillRect(f-2,h-2,4,5)});
 return cache[key]=cv}
 const BOX={head:[78,12,90,72],body:[72,80,100,112],arm:[118,78,110,115],legs:[55,175,140,145]};
-function icon(i){const key=['ic',i.t,i.v||0,i.from,i.k,i.r,i.old||0,Math.ceil(i.hp/20),tint(i)].join();if(cache[key])return cache[key];const v=document.createElement('canvas');v.width=v.height=90;const x=v.getContext('2d');
+function icon(i){const key=['ic',i.t,i.v||0,i.from,i.k,i.r,i.old||0,Math.ceil(i.hp/20),tint(i),i.c].join();if(cache[key])return cache[key];const v=document.createElement('canvas');v.width=v.height=90;const x=v.getContext('2d');
 if(i.t==='skill'){x.fillStyle=RA[i.r][2]+'55';x.beginPath();x.arc(45,45,40,0,7);x.fill();x.font='44px sans-serif';x.textAlign='center';x.fillText(SKILL[i.k][2],45,60)}
 else{const c=document.createElement('canvas');c.width=c.height=480;const q=c.getContext('2d',{willReadFrequently:true});q.setTransform(1,0,0,1,200,380);rig(q,{[i.t]:partLook(i)},POSE(),i.t);
 const d=q.getImageData(0,0,480,480).data;let x0=480,y0=480,x1=0,y1=0;for(let n=3;n<d.length;n+=4)if(d[n]>150){const p=n>>2,X=p%480,Y=p/480|0;if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y}
@@ -1999,5 +1999,32 @@ const drawT=()=>{const og=g,rf=RF;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,20
 drawT();raf=setInterval(drawT,70);for(let k=0;k<4;k++)setTimeout(()=>{if(s.snd&&d.isConnected)tone(c?520+k*40:300+k*30,c?480:270,.07,'square',.05)},k*90)};
 show()}
 if(!G.tut)setTimeout(tutorial,400)}
+</script>
+<script>/* ===== 0.21: álbum de peças ===== */
+{const key=i=>i.t+':'+(i.v||0)+':'+(i.c===undefined?'':i.c);
+const scan=()=>{G.alb=G.alb||{};let n=0;for(const i of [...G.bag,...Object.values(G.eq)])if(i&&i.t!=='skill'&&!i.old&&!G.alb[key(i)]){G.alb[key(i)]=1;n=1}if(n)save()};
+setInterval(scan,1500);
+const TIT={head:'Cabeças',body:'Corpos',arm:'Braços',legs:'Pernas'};
+const pages=()=>{const out=[];for(const t in TIT){const l=CAT.filter(q=>q.t===t).sort((a,b)=>(a.c===undefined)-(b.c===undefined)||a.r-b.r);for(let i=0;i<l.length;i+=8)out.push({t,l:l.slice(i,i+8)})}return out};
+const css=document.createElement('style');css.textContent=`#abt{position:absolute;top:3.6em;left:.8em;z-index:5;font:800 1em 'Barlow Semi Condensed',sans-serif;padding:.6em 1.1em;border:2px solid #ffd35c;border-radius:10px;color:#fff;background:linear-gradient(135deg,#7a2ac0,#3a1066 55%,#8a6415);animation:abp 1.8s ease-in-out infinite}
+@keyframes abp{0%,100%{box-shadow:0 0 .4em #ffd35c66}50%{box-shadow:0 0 1.3em #ffd35ccc}}
+#alb{position:fixed;inset:0;z-index:99;background:#04060cee;display:flex;align-items:center;justify-content:center;gap:6px;font-family:'Barlow Semi Condensed',sans-serif;color:#fff}
+#alb .wrap{perspective:1100px;width:min(78%,600px);height:94%;display:flex}
+#alb .pg{flex:1;display:flex;flex-direction:column;border-radius:6px 14px 14px 6px;border:3px solid #c99a2e;border-left-width:12px;background:radial-gradient(circle at 50% 30%,#2b3a66,#0d1326);box-shadow:0 0 30px #c99a2e66,inset 0 0 30px #000a;padding:6px 8px;transform-origin:left center;transition:transform .22s ease-in,filter .22s}
+#alb .pg.out{transform:rotateY(-92deg);filter:brightness(.4)}#alb .pg.in{transform:rotateY(70deg);filter:brightness(1.6);transition:none}
+#alb h3{margin:0 0 4px;text-align:center;color:#ffd35c;font-size:19px;letter-spacing:1px}
+#alb .grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:6px;min-height:0}
+#alb .fig{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;border:2px solid #56a3ef;border-radius:8px;background:linear-gradient(#24386a,#0a1024);font-size:12px;text-align:center;line-height:1.1;padding:3px;overflow:hidden}
+#alb .fig img{flex:1;min-height:0;width:100%;object-fit:contain}
+#alb .fig.no{border:2px dashed #46507a;background:#0a0e1c;color:#7a84a8}#alb .fig.no img{filter:brightness(0) invert(.18)}
+#alb .nav{font:800 24px sans-serif;width:52px;height:80px;border-radius:10px;border:2px solid #ffd35c;background:linear-gradient(#8a6415,#3a2705);color:#fff}
+#alb .x{position:absolute;top:6px;right:8px;font:800 16px sans-serif;padding:7px 12px;border-radius:8px;border:2px solid #fff6;background:#a01408;color:#fff}`;document.head.append(css);
+function album(){scan();const P=pages(),all=P.reduce((a,p)=>a+p.l.length,0),have=P.reduce((a,p)=>a+p.l.filter(q=>G.alb[key(q)]).length,0);let n=0,busy=0;
+const o=el('div','','');o.id='alb';const wrap=el('div','wrap',''),pg=el('div','pg','');wrap.append(pg);
+const fill=()=>{const p=P[n];pg.innerHTML=`<h3>📖 ${TIT[p.t]} · ${n+1}/${P.length} · ${have}/${all} coletadas</h3>`;const gr=el('div','grid','');
+for(const q of p.l){const has=G.alb[key(q)],i={...q,hp:100};gr.append(el('div','fig'+(has?'':' no'),`<img src="${icon(i)}" alt=""><span>${has?name(i).replace(TY[q.t][0]+' ',''):'???'}</span>`))}pg.append(gr)};
+const turn=d=>{if(busy)return;busy=1;beep();noise(.25,900,3500,.2,'bandpass',.05);pg.classList.add('out');setTimeout(()=>{n=(n+d+P.length)%P.length;fill();pg.classList.remove('out');pg.classList.add('in');void pg.offsetWidth;pg.classList.remove('in');setTimeout(()=>busy=0,230)},230)};
+o.append(el('button','nav','◀',()=>turn(-1)),wrap,el('button','nav','▶',()=>turn(1)),el('button','x','✖',()=>{beep();o.remove()}));fill();$('stage').append(o)}
+const b=el('button','','📖 Álbum',()=>{beep();album()});b.id='abt';document.querySelector('main').append(b)}
 </script>
 </body></html>
