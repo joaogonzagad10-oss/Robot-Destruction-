@@ -43,6 +43,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}:focus-visible{outline:3px so
 .mid{align-self:center;text-align:center;padding:92px 0 60px;display:grid;gap:18px;justify-items:center;position:relative;z-index:2}
 .mid h1{font-size:clamp(46px,6.2vw,84px);line-height:.92;text-shadow:0 5px 0 #0a1026,0 0 26px #0a1026a0}.mid h1 span{display:block;font-size:.5em;margin-bottom:.1em}
 .mid p{font-size:21px;font-weight:600;line-height:1.35;text-shadow:0 2px 6px #0a1026}.mid div{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.mid .vis{background:#0a1026d9;padding:6px 18px;border-radius:99px;font-size:19px;text-shadow:none}.vis b{color:var(--gold);font-weight:800;font-size:23px}
 .plate{background:var(--ink);color:var(--gold);font-weight:800;font-size:20px;padding:4px 18px;border-radius:4px}
 .lights{position:absolute;inset:0 0 auto;width:100%;height:84px;z-index:3;pointer-events:none}.lights circle{animation:tw 1.8s infinite alternate}.lights circle:nth-of-type(2n){animation-delay:.9s}@keyframes tw{to{opacity:.35}}
 #snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
@@ -52,7 +53,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}:focus-visible{outline:3px so
 <svg class="lights xo" viewBox="0 0 1200 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 8Q150 78 300 20T600 20T900 20T1200 8" fill="none" stroke="#0a1026" stroke-width="3"/><g id="bulbs"></g></svg>
 <canvas class="xo" id="snow" aria-hidden="true"></canvas>
 <img class="xo" loading="lazy" src="img/vermelho_x.webp" alt="Robô vermelho de gorro de Natal, em guarda" width="392" height="677"><img class="no" loading="lazy" src="img/vermelho_n.webp" alt="Robô vermelho em guarda" width="392" height="601">
-<div class="mid"><h1><span>Robot in</span>Destruction</h1><b class="plate">Remastered</b><p>Monte seu robô, suba no ringue e arranque peça por peça do adversário.</p><div><a class="btn" href="#jogar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Jogar agora</a><a class="btn line" href="#trailer">Ver o trailer</a></div></div>
+<div class="mid"><h1><span>Robot in</span>Destruction</h1><b class="plate">Remastered</b><p>Monte seu robô, suba no ringue e arranque peça por peça do adversário.</p><div><a class="btn" href="#jogar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Jogar agora</a><a class="btn line" href="#trailer">Ver o trailer</a></div><p class="vis" id="vis" hidden></p></div>
 <img class="xo" loading="lazy" src="img/azul_x.webp" alt="Robô azul de gorro de Natal, em guarda" width="377" height="693"><img class="no" loading="lazy" src="img/azul_n.webp" alt="Robô azul em guarda" width="377" height="595">
 </section>
 
@@ -144,6 +145,11 @@ addEventListener('hashchange',show);show();
 for(const a of document.querySelectorAll('a[href="#jogar"]'))a.onclick=e=>{e.preventDefault();sy=scrollY;G.requestFullscreen?.().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});location.hash='jogar';show()};
 $('sair').onclick=()=>{const b=$('sair');if(b.className){clearTimeout(sT);location.hash='baixar';show();return}b.className='sure';b.textContent='Sair do jogo?';sT=setTimeout(()=>{b.className='';b.textContent='✕'},3000)};
 {let s='';for(let i=0;i<=40;i++){const x=i*30,k=(x%300)/300,seg=Math.floor(x/300),y=seg%2?20-40*k*(1-k)*.9+0:8+(12*k)+100*k*(1-k)*.98;s+=`<circle cx="${x}" cy="${(seg%2?y+6:y+4).toFixed(1)}" r="7" fill="${['#ff5a4a','#ffd23a','#4ac0ff','#5aff8a'][i%4]}"/>`}$('bulbs').innerHTML=s}
+/* contador sem conta (Abacus): cada aparelho soma uma vez só, a marca fica guardada nele */
+if(location.hostname.endsWith('.github.io')||window.__teste){const B='https://abacus.jasoncameron.dev/',K='/robot-in-destruction/',get=(a,k)=>fetch(B+a+K+k).then(r=>r.ok?r.json():null);
+let ja=true;try{ja=!!localStorage.getItem('rid-visita')}catch{}
+get(ja?'get':'hit','jogadores').then(j=>{const n=+j?.value;if(!(n>0))return;if(!ja)try{localStorage.setItem('rid-visita','1')}catch{}const e=$('vis'),b=document.createElement('b');b.textContent=n.toLocaleString('pt-BR');e.append(b,n==1?' jogador já passou por aqui':' jogadores já passaram por aqui');e.hidden=false}).catch(()=>{});
+$('apk').addEventListener('click',()=>{get('hit','baixar').catch(()=>{})})}
 /* neve leve: para quando o topo sai da tela */
 if(N&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const c=$('snow'),g=c.getContext('2d'),P=Array.from({length:70},()=>[Math.random(),Math.random(),1+Math.random()*2.6,Math.random()*6]);let on=true,w=0,h=0;const fit=()=>{w=c.width=c.clientWidth;h=c.height=c.clientHeight};new ResizeObserver(fit).observe(c);let last=0;const run=t=>{if(!on)return;requestAnimationFrame(run);if(t-last<32||G.className)return;last=t;g.clearRect(0,0,w,h);g.fillStyle='#ffffffd0';for(const p of P){p[1]+=(.0011+p[2]*.0006);if(p[1]>1.02){p[1]=-.02;p[0]=Math.random()}g.beginPath();g.arc(p[0]*w+Math.sin(t/900+p[3])*12,p[1]*h,p[2],0,7);g.fill()}};new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(run)}else if(!v)on=false}).observe(c);requestAnimationFrame(run)}
 }
