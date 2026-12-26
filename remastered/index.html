@@ -57,7 +57,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <button id="create" style="--i:1"><span class="f"><svg viewBox="0 0 32 32" fill="#ffc04a"><path d="M21 2a8 8 0 0 0-8 11L3 23a4 4 0 0 0 6 6l10-10a8 8 0 0 0 11-9l-5 5-6-2-2-6 5-5z"/></svg><span data-t="create"></span></span></button>
 <button id="set" style="--i:2"><span class="f"><svg viewBox="0 0 32 32" fill="#cfd8e4" fill-rule="evenodd"><path d="M13 1h6l1 4 3 1 4-2 4 5-3 3v4l3 3-3 5-4-1-3 2-1 5h-6l-1-5-3-2-4 1-3-5 3-3v-4L2 9l4-5 4 2 2-1zm3 9a5 5 0 1 0 0 11 5 5 0 0 0 0-11z"/></svg><span data-t="set"></span></span></button>
 </nav><button id="xmM"><i></i><b data-t="xmB"></b><span id="xmN"></span></button><button id="alb"><i></i><b data-t="alB"></b><span id="alN">0</span></button>
-<div id="ver">Remastered 0.12.1</div><div id="ver" class="tip" style="right:auto;left:calc(16*var(--u))" data-t="tip"></div>
+<div id="ver">Remastered 0.12.2</div><div id="ver" class="tip" style="right:auto;left:calc(16*var(--u))" data-t="tip"></div>
 
 <style>
 #soon{position:absolute;left:50%;top:50%;padding:calc(3*var(--u));background:linear-gradient(#ffe9a8,#ff8a1f 50%,#6b2003);clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);transform:translate(-50%,-50%) scale(2.6) rotate(-9deg);opacity:0;pointer-events:none;z-index:5}
@@ -2510,7 +2510,9 @@ RGS.push('xmas');RGD.xmas={key:'#ffe6cc',ra:'#ff4a3a',rb:'#4affa0',fog:'#182a4a'
   g.add(p.mesh(envMat,false));halo(g,'#ffe08a',5,5,[0,7.7,-12.4],.8);for(const x of[-9.8,-5.9,5.7,9.6])halo(g,'#ffb040',4.4,3,[x,1.7,-9.9],.4)}};
 /* o menu e a Fundição também entram no clima */
 let xHats=[];if(XON){const g=new THREE.Group(),p=new Part(),SN=mt('#eef5ff',.9,0,.06,0);for(const s of[1,-1]){xTree(p,6.0*s,-7.4,5.0,-.1);let i=s>0?0:2;for(const[x,z,k]of[[4.5,-6.5,.9],[7.4,-6.3,1]])xGift(p,x*s,.9,z,k,i++,.3*s)}xLights(p,[-8.4,5.5,-3.2],[-2.6,5.35,-3.2],.55,14,.08);xLights(p,[2.6,5.35,-3.2],[8.4,5.5,-3.2],.55,14,.08);g.add(p.mesh(envMat,false));halo(g,'#ffe08a',2.6,2.6,[6,5.5,-7.2],.7);halo(g,'#ffe08a',2.6,2.6,[-6,5.5,-7.2],.7);scene.add(g);
-  for(const r of[red,blue]){const q=new Part();xHat(q,r==red?.56:.58,.0,1.12,mt(r==red?'#c81414':'#1a4ac0',.6,.05),mt('#f4f2ec',.9,0));const m=capd(q.mesh(metalMaterial()));m.layers.set(2);m.frustumCulled=false;r.J.head.add(m);live.add(m);xHats.push(m)}}
+  for(const r of[red,blue]){const q=new Part();xHat(q,r==red?.56:.58,.0,1.12,mt(r==red?'#c81414':'#1a4ac0',.6,.05),mt('#f4f2ec',.9,0));const m=q.mesh(metalMaterial()),F=[m.material,m.geometry];capd(m);m.userData.hq=[F,[m.material,m.geometry]];m.layers.set(2);m.frustumCulled=false;r.J.head.add(m);live.add(m);xHats.push(m)}
+ /* na qualidade Alta o gorro usa o material completo; o leve ficava preto */
+ const hq=()=>{for(const m of xHats)[m.material,m.geometry]=m.userData.hq[lite?1:0]},sl0=setLevel;setLevel=l=>{sl0(l);hq()};hq()}
 /* ── fases ── */
 const XF=[{id:'x1',nm:'Pisca-Pisca',eq:['elf','elf','elf','elf'],pt:null,ab:['ray'],tr:'turbo',k:'roll',sz:.84,col:'#4aff7a',rw:300},
  {id:'x2',nm:'Rabanada',eq:['elf','elf','elf','elf'],pt:'#c81e1e',ab:['fire'],tr:'fury',k:'ram',sz:.9,col:'#ff6a5a',rw:450},
@@ -2562,7 +2564,7 @@ $('pgG').onclick=()=>{audio.click();pgTry($('pgI').value)};$('pgI').onkeydown=e=
 
 /* ───────── MULTIPLAYER: quem cria a sala calcula a luta; o outro celular manda os botões e recebe os movimentos ───────── */
 /* multiplayer desligado a pedido: troque pra true pra ele voltar */
-const MPON=false,VER='0.12.1',NET={on:0,h:0,g:0,ev:[],mute:0,lp:0,q:[],a:null,off:null,dly:90,late:0,sc:[0,0]},ONGH=()=>/github\.io$/.test(location.hostname)||!!window.__peerOpt;
+const MPON=false,VER='0.12.2',NET={on:0,h:0,g:0,ev:[],mute:0,lp:0,q:[],a:null,off:null,dly:90,late:0,sc:[0,0]},ONGH=()=>/github\.io$/.test(location.hostname)||!!window.__peerOpt;
 const PKS=Object.keys(P0),r2=x=>Math.round((x||0)*100)/100,FXK=['ray','fire','ice','drain'],STK=['ok','dizzy','down'],GNB=['head','armL','armR','legs'];
 /* espelho: o amigo se vê do lado esquerdo */
 const MXF={sline:[0],beam:[0,2],jaws:[0],crys:[0],rock:[0,2],shk:[0],gift:[0,2],snow:[0,2],zap:[0],icic:[0]},FLIP={c_tear:'c_tearMe',c_tearMe:'c_tear',c_sup:'c_supHe',c_supHe:'c_sup',c_up:'c_upMe',c_upMe:'c_up',c_dizzy:'c_dizzyMe',c_dizzyMe:'c_dizzy'};
