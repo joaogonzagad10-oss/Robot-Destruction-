@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Descarrilado</title>
+<meta name="description" content="Você tem 4 rodas. A mina quer todas. Jogo 3D grátis, direto no navegador do celular.">
+<meta property="og:type" content="website"><meta property="og:title" content="Descarrilado"><meta property="og:description" content="Você tem 4 rodas. A mina quer todas. Jogo 3D grátis, direto no navegador do celular."><meta property="og:url" content="https://joaogonzagad10-oss.github.io/Robot-Destruction-/descarrilado/"><meta property="og:image" content="https://joaogonzagad10-oss.github.io/Robot-Destruction-/descarrilado/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#13100e">
+<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Text:wght@800;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--coal:#13100e;--enamel:#ece6d8;--red:#ad2419;--ink:#1b1613;--gold:#f0bf4c;--st:'Big Shoulders Stencil Text',Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--coal);color:var(--enamel);font:500 17px/1.5 'Barlow Semi Condensed',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--st);font-weight:900;line-height:.95;margin:0;text-wrap:balance}h2{font-size:clamp(38px,7vw,68px)}h3{font-size:27px}p{margin:0;max-width:62ch}
+img,video{display:block;width:100%;height:auto}ul{list-style:none;margin:0;padding:0}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(18px,4vw,44px)}section{padding-block:clamp(56px,9vw,112px)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:focus-visible,a:focus-visible,ul:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pl{position:relative;min-height:66px;padding:0 44px;border-radius:9px;font:900 36px/1 var(--st);color:#fff3e6;background:linear-gradient(170deg,#d63a2c,var(--red) 60%,#7f150d);box-shadow:inset 0 0 0 2px #ffb8a055,inset 0 0 0 6px #0002,0 3px 0 #560c07,0 10px 26px #000b}
+.pl::before,.pl::after{content:"";position:absolute;top:50%;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8c8577 45%,#332d26)}.pl::before{left:14px}.pl::after{right:14px}.pl:active{transform:translateY(2px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#topo{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;padding:0;overflow:hidden}
+#topo picture{position:absolute;inset:0}#topo img{width:100%;height:100%;object-fit:cover;object-position:28% 50%}
+#topo::after{content:"";position:absolute;inset:0;background:linear-gradient(#13100e00 35%,#13100ecc 72%,#13100e)}
+#topo .w{position:relative;z-index:1;width:100%;margin-block:0;padding-bottom:clamp(30px,6vh,64px)}
+#topo h1{font-size:clamp(62px,17.2vw,236px);line-height:.82;margin-left:-.03em;text-shadow:0 6px 30px #000b}
+#topo .l{display:flex;flex-wrap:wrap;gap:20px 34px;align-items:center;margin-top:22px}#topo p{font-size:clamp(19px,2.3vw,25px);line-height:1.3;max-width:31ch}
+@media(max-width:700px){#topo img{object-position:20% 50%}#topo .pl{width:100%}}
+</style>
+<header id="topo"><picture><source media="(orientation:portrait)" srcset="hero-v.jpg"><img src="hero.jpg" alt="Carrinho de mina perdendo duas rodas numa explosão"></picture>
+<div class="w"><h1>Descarrilado</h1><div class="l"><button class="pl jogar">Jogar</button><p>Você tem 4 rodas. A mina quer todas. Chegue à saída com pelo menos uma.</p></div></div></header>
+
+<style>#trailer{padding-top:40px}#trailer video{border-radius:12px;background:#000;box-shadow:0 0 0 3px #ece6d833,0 24px 60px #000;aspect-ratio:16/9}#trailer h2{margin-bottom:22px}</style>
+<section id="trailer"><div class="w"><h2>Veja o trailer</h2><video src="trailer.mp4" poster="saida.jpg" controls playsinline preload="none"></video></div></section>
+
+<style>
+#como .g{display:grid;gap:clamp(44px,7vw,90px);margin-top:44px}#como article{display:grid;grid-template-columns:7fr 5fr;gap:clamp(20px,4vw,56px);align-items:center}#como article:nth-child(2){grid-template-columns:5fr 7fr}#como article:nth-child(2) img{order:2}
+#como img{border-radius:12px;aspect-ratio:3/2;object-fit:cover}#como h3{font-size:clamp(30px,4.4vw,48px);margin-bottom:12px}
+@media(max-width:760px){#como article,#como article:nth-child(2){grid-template-columns:1fr}#como article:nth-child(2) img{order:0}}
+</style>
+<section id="como"><div class="w"><h2>Sua vida são as rodas</h2><div class="g">
+<article><img src="roda.jpg" alt="Roda se soltando depois de bater numa pedra" loading="lazy"><div><h3>Bateu, perdeu</h3><p>A pedra pegou do lado esquerdo? É a roda da esquerda que voa. O carrinho entorta, raspa no chão e puxa para aquele lado. Sem nenhuma roda, acabou.</p></div></article>
+<article><img src="pulo.jpg" alt="Carro pulando um buraco na Cidade Fantasma" loading="lazy"><div><h3>Desvie, pule, abaixe</h3><p>Buraco se pula, viga se abaixa, e o resto você contorna. Passe pelas rampas para pegar o ouro que fica no alto.</p></div></article>
+<article><img src="turbo.jpg" alt="Fórmula quebrando pedras com o turbo" loading="lazy"><div><h3>Ligue o turbo</h3><p>Com um motor instalado, o ouro que você pega carrega o turbo. Enquanto ele dura, pedra vira pó.</p></div></article>
+</div></div></section>
+
+<style>
+#mapas{background:#1d1714;padding-inline:0}#mapas .h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px}
+#mapas .nv{display:flex;gap:8px;flex:none}#mapas .nv button{width:50px;height:50px;border-radius:50%;background:var(--enamel);color:var(--ink);display:grid;place-items:center}#mapas .nv svg{width:22px}
+#ml{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(clamp(18px,4vw,44px),calc((100vw - 1240px)/2 + 44px));scroll-padding-inline:max(clamp(18px,4vw,44px),calc((100vw - 1240px)/2 + 44px))}
+#ml li{flex:0 0 min(84vw,760px);scroll-snap-align:start}#ml img{border-radius:12px;aspect-ratio:16/9;object-fit:cover}#ml h3{font-size:clamp(30px,4vw,44px);margin:16px 0 6px}#ml b{color:var(--gold)}
+@media(max-width:560px){#mapas .nv{display:none}}
+</style>
+<section id="mapas"><div class="w h"><div><h2>7 mapas</h2><p>Terminar um libera o próximo. Cada um tem 3 estrelas para buscar.</p></div><div class="nv"><button id="ant" aria-label="Mapa anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 4l-8 8 8 8"/></svg></button><button id="pro" aria-label="Próximo mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 4l8 8-8 8"/></svg></button></div></div><ul id="ml" tabindex="0" aria-label="Mapas"><li id="mapa-1"><img src="mapa1.jpg" alt="Mina Velha" width="1280" height="720" loading="lazy"><h3>Mina Velha</h3><p><b>760 m.</b> Pedras, vigas baixas, buracos, TNT e a primeira rampa. Perto do fim, a luz acaba.</p></li><li id="mapa-2"><img src="mapa2.jpg" alt="Gruta de Cristal" width="1280" height="720" loading="lazy"><h3>Gruta de Cristal</h3><p><b>900 m.</b> Estalactites caem do teto e um carrinho solto vem na sua direção.</p></li><li id="mapa-3"><img src="mapa3.jpg" alt="Coração de Lava" width="1280" height="720" loading="lazy"><h3>Coração de Lava</h3><p><b>1100 m.</b> Jatos de lava saem do chão. Espere apagar ou passe pelo lado.</p></li><li id="mapa-4"><img src="mapa4.jpg" alt="Geleira" width="1280" height="720" loading="lazy"><h3>Geleira</h3><p><b>1200 m.</b> O chão escorrega, bolas de neve rolam e a nevasca esconde o caminho.</p></li><li id="mapa-5"><img src="mapa5.jpg" alt="Templo Perdido" width="1280" height="720" loading="lazy"><h3>Templo Perdido</h3><p><b>1300 m.</b> Lâminas gigantes balançam no meio do trilho e espinhos sobem do chão.</p></li><li id="mapa-6"><img src="mapa6.jpg" alt="Cânion Vermelho" width="1280" height="720" loading="lazy"><h3>Cânion Vermelho</h3><p><b>1450 m.</b> A céu aberto, com trem na contramão e tempestade de areia.</p></li><li id="mapa-7"><img src="mapa7.jpg" alt="Cidade Fantasma" width="1280" height="720" loading="lazy"><h3>Cidade Fantasma</h3><p><b>1600 m.</b> Faroeste à noite. O mais longo, com quase todos os perigos juntos.</p></li></ul></section>
+
+<style>
+#carros{background:var(--enamel);color:var(--ink)}#carros .i{font-size:19px;margin-top:10px}
+#cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;margin-top:26px}#cl h3{font-size:30px}#cl p{line-height:1.35;margin:5px 0 4px}.pr{font-weight:700;color:var(--red)}
+.nu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:60px;padding-top:30px;border-top:4px solid var(--ink)}.nu b{display:block;font:900 clamp(52px,8vw,96px)/.85 var(--st);color:var(--red)}.nu span{line-height:1.25;display:block;margin-top:8px}
+@media(max-width:760px){#cl{grid-template-columns:1fr 1fr;gap:26px 14px}#cl li:first-child{grid-column:1/-1}#cl h3{font-size:25px}#cl p,.pr{font-size:16px}.nu{grid-template-columns:1fr 1fr}}
+</style>
+<section id="carros"><div class="w"><h2>Monte o seu na oficina</h2><p class="i">Use o ouro das corridas. Cada carro e cada peça muda o jeito de jogar.</p><ul id="cl"><li><img src="carro-mina.jpg" alt="Carrinho de mina" width="500" height="370" loading="lazy"><h3>Carrinho de mina</h3><p>O velho de guerra. É com ele que você começa.</p><span class="pr">Grátis</span></li><li><img src="carro-banho.jpg" alt="Banheira" width="500" height="370" loading="lazy"><h3>Banheira</h3><p>Óleo na pista não faz nada com ela.</p><span class="pr">300 de ouro</span></li><li><img src="carro-buggy.jpg" alt="Buggy de tubo" width="500" height="370" loading="lazy"><h3>Buggy de tubo</h3><p>Leve, pula bem mais alto.</p><span class="pr">450 de ouro</span></li><li><img src="carro-classico.jpg" alt="Clássico 1932" width="500" height="370" loading="lazy"><h3>Clássico 1932</h3><p>Estável, faz curva sem esforço.</p><span class="pr">750 de ouro</span></li><li><img src="carro-loco.jpg" alt="Locomotiva" width="500" height="370" loading="lazy"><h3>Locomotiva</h3><p>Já vem com 2 proteções contra pedra.</p><span class="pr">1000 de ouro</span></li><li><img src="carro-blind.jpg" alt="Blindado" width="500" height="370" loading="lazy"><h3>Blindado</h3><p>Explosão e viga só tiram 1 roda.</p><span class="pr">1300 de ouro</span></li><li><img src="carro-truck.jpg" alt="Caminhão" width="500" height="370" loading="lazy"><h3>Caminhão</h3><p>Leva 2 rodas reservas na caçamba.</p><span class="pr">1700 de ouro</span></li><li><img src="carro-cometa.jpg" alt="Cometa" width="500" height="370" loading="lazy"><h3>Cometa</h3><p>Ganha 50% mais ouro.</p><span class="pr">2400 de ouro</span></li><li><img src="carro-formula.jpg" alt="Fórmula" width="500" height="370" loading="lazy"><h3>Fórmula</h3><p>O melhor controle e ouro em dobro.</p><span class="pr">3800 de ouro</span></li></ul>
+<div class="nu"><div><b>8</b><span>tipos de roda, de carroça a serra circular</span></div><div><b>5</b><span>motores com turbo, do vapor ao plasma</span></div><div><b>5</b><span>proteções de frente, incluindo uma broca</span></div><div><b>7</b><span>melhorias, como ímã de ouro e pulo duplo</span></div><div><b>12</b><span>pinturas para deixar com a sua cara</span></div></div></div></section>
+
+<style>
+#info .c{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,6vw,90px)}#info h2{font-size:clamp(34px,5vw,52px);margin-bottom:18px}dl{margin:0}dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:12px 0;border-top:1px solid #ece6d826}dt{font-weight:700;color:var(--gold)}dd{margin:0}
+@media(max-width:760px){#info .c{grid-template-columns:1fr}dl div{grid-template-columns:104px 1fr}}
+</style>
+<section id="info"><div class="w c"><div><h2>Controles</h2><dl><div><dt>No celular</dt><dd>Botões na tela para virar, pular, abaixar e ligar o turbo. Nas Opções dá para trocar por arrastar o dedo.</dd></div><div><dt>No PC</dt><dd>Setas ou WASD para virar, pular e abaixar. Shift liga o turbo e Esc pausa.</dd></div><div><dt>Tela</dt><dd>Funciona em pé e deitado. Deitado você enxerga mais.</dd></div></dl></div>
+<div><h2>Sobre o jogo</h2><dl><div><dt>Preço</dt><dd>Grátis</dd></div><div><dt>Onde roda</dt><dd>Direto no navegador, sem baixar nada</dd></div><div><dt>Idioma</dt><dd>Português</dd></div><div><dt>Progresso</dt><dd>Fica salvo no aparelho em que você joga</dd></div><div><dt>Se travar</dt><dd>Abra Opções e ponha os Gráficos no Baixo</dd></div><div><dt>Versão</dt><dd>0.3.1</dd></div></dl></div></div></section>
+
+<style>#fim{position:relative;padding-block:clamp(120px,20vw,230px);background:linear-gradient(#13100e,#13100e55 40%,#13100ecc),url(saida.jpg) 50% 40%/cover}#fim h2{font-size:clamp(46px,9.5vw,112px);margin-bottom:28px;text-shadow:0 4px 24px #000}</style>
+<section id="fim"><div class="w"><h2>Sobrou uma roda. Dá para sair.</h2><button class="pl jogar">Jogar</button></div></section>
+
+<style>
+#fx{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:10px;height:60px;padding:0 20px 0 14px;border-radius:12px;background:var(--red);color:#fff3e6;font:900 26px/1 var(--st);box-shadow:0 8px 26px #000b;transform:translateY(120px);transition:transform .35s}#fx.on{transform:none}#fx svg{width:36px;height:46px;overflow:visible}#fx rect{transition:transform .7s cubic-bezier(.4,0,1,.6),opacity .7s}#fx .x{transform:translateY(60px) rotate(30deg);opacity:0}
+#pl{position:fixed;inset:0;z-index:50;background:#13100e;display:none}#pl.on{display:block}#pl iframe{width:100%;height:100%;border:0;display:block}
+</style>
+<button id="fx" class="jogar" aria-label="Jogar"><svg viewBox="0 0 36 46" fill="currentColor" aria-hidden="true"><rect x="9" y="3" width="18" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect class="r" x="0" y="6" width="7" height="12" rx="2"/><rect class="r" x="29" y="6" width="7" height="12" rx="2"/><rect class="r" x="0" y="28" width="7" height="12" rx="2"/><rect class="r" x="29" y="28" width="7" height="12" rx="2"/></svg>Jogar</button>
+<div id="pl" role="dialog" aria-label="Jogo Descarrilado"></div>
+<script>
+{
+const $=i=>document.getElementById(i),pl=$('pl'),v=document.querySelector('video');let y=0;
+const abrir=()=>{if(pl.firstChild)return;y=scrollY;v.pause();const f=document.createElement('iframe');f.src='jogo.html#site';f.title='Descarrilado';f.allow='fullscreen; autoplay';f.allowFullscreen=true;f.onload=()=>f.focus();pl.append(f);pl.classList.add('on');document.documentElement.style.overflow='hidden'};
+const fechar=()=>{if(!pl.firstChild)return;pl.replaceChildren();pl.classList.remove('on');document.documentElement.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});scrollTo({top:y,behavior:'instant'})};
+const rota=()=>location.hash==='#jogar'?abrir():fechar();
+document.querySelectorAll('.jogar').forEach(b=>b.onclick=()=>{abrir();if(location.hash!=='#jogar')location.hash='jogar';try{pl.requestFullscreen?.().then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{})}catch(e){}});
+addEventListener('hashchange',rota);rota();
+addEventListener('message',e=>{if(e.data==='descarrilado:sair'&&pl.firstChild&&e.source===pl.firstChild.contentWindow){fechar();history.replaceState(null,'','#topo')}});
+const ml=$('ml'),ir=d=>{const L=[...ml.children],x=ml.getBoundingClientRect().left+parseFloat(getComputedStyle(ml).paddingLeft);let k=L.findIndex(e=>e.getBoundingClientRect().left>x-20);if(k<0)k=L.length-1;const t=L[Math.max(0,Math.min(L.length-1,k+d))];ml.scrollBy({left:t.getBoundingClientRect().left-x,behavior:'smooth'})};
+$('ant').onclick=()=>ir(-1);$('pro').onclick=()=>ir(1);ml.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();ir(e.key==='ArrowRight'?1:-1)}};
+const R=[...document.querySelectorAll('#fx .r')],S=['como','mapas','carros'].map($);
+const rola=()=>{const h=innerHeight;$('fx').classList.toggle('on',scrollY>h*.7&&$('fim').getBoundingClientRect().top>h*.6);const n=S.filter(s=>s.getBoundingClientRect().top<h*.35).length;[0,3,1].forEach((r,i)=>R[r].classList.toggle('x',i<n))};
+addEventListener('scroll',rola,{passive:true});rola();
+}
+</script></body></html>
