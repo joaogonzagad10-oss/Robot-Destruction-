@@ -57,7 +57,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <button id="create" style="--i:1"><span class="f"><svg viewBox="0 0 32 32" fill="#ffc04a"><path d="M21 2a8 8 0 0 0-8 11L3 23a4 4 0 0 0 6 6l10-10a8 8 0 0 0 11-9l-5 5-6-2-2-6 5-5z"/></svg><span data-t="create"></span></span></button>
 <button id="set" style="--i:2"><span class="f"><svg viewBox="0 0 32 32" fill="#cfd8e4" fill-rule="evenodd"><path d="M13 1h6l1 4 3 1 4-2 4 5-3 3v4l3 3-3 5-4-1-3 2-1 5h-6l-1-5-3-2-4 1-3-5 3-3v-4L2 9l4-5 4 2 2-1zm3 9a5 5 0 1 0 0 11 5 5 0 0 0 0-11z"/></svg><span data-t="set"></span></span></button>
 </nav><button id="xmM"><i></i><b data-t="xmB"></b><span id="xmN"></span></button><button id="alb"><i></i><b data-t="alB"></b><span id="alN">0</span></button>
-<div id="ver">Remastered 0.12.0</div><div id="ver" class="tip" style="right:auto;left:calc(16*var(--u))" data-t="tip"></div>
+<div id="ver">Remastered 0.12.1</div><div id="ver" class="tip" style="right:auto;left:calc(16*var(--u))" data-t="tip"></div>
 
 <style>
 #soon{position:absolute;left:50%;top:50%;padding:calc(3*var(--u));background:linear-gradient(#ffe9a8,#ff8a1f 50%,#6b2003);clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);transform:translate(-50%,-50%) scale(2.6) rotate(-9deg);opacity:0;pointer-events:none;z-index:5}
@@ -2561,7 +2561,8 @@ $('pgX').onclick=()=>{audio.click();$('pg').className=''};$('pgC').onclick=async
 $('pgG').onclick=()=>{audio.click();pgTry($('pgI').value)};$('pgI').onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')$('pgG').click()};$('pgD').onclick=()=>{audio.click();pgAsk(t('pgQd'),t('pgYd'),()=>pgLoad(null),1)};$('pgB').onclick=()=>{audio.click();openPg()};
 
 /* ───────── MULTIPLAYER: quem cria a sala calcula a luta; o outro celular manda os botões e recebe os movimentos ───────── */
-const VER='0.12.0',NET={on:0,h:0,g:0,ev:[],mute:0,lp:0,q:[],a:null,off:null,dly:90,late:0,sc:[0,0]},ONGH=()=>/github\.io$/.test(location.hostname)||!!window.__peerOpt;
+/* multiplayer desligado a pedido: troque pra true pra ele voltar */
+const MPON=false,VER='0.12.1',NET={on:0,h:0,g:0,ev:[],mute:0,lp:0,q:[],a:null,off:null,dly:90,late:0,sc:[0,0]},ONGH=()=>/github\.io$/.test(location.hostname)||!!window.__peerOpt;
 const PKS=Object.keys(P0),r2=x=>Math.round((x||0)*100)/100,FXK=['ray','fire','ice','drain'],STK=['ok','dizzy','down'],GNB=['head','armL','armR','legs'];
 /* espelho: o amigo se vê do lado esquerdo */
 const MXF={sline:[0],beam:[0,2],jaws:[0],crys:[0],rock:[0,2],shk:[0],gift:[0,2],snow:[0,2],zap:[0],icic:[0]},FLIP={c_tear:'c_tearMe',c_tearMe:'c_tear',c_sup:'c_supHe',c_supHe:'c_sup',c_up:'c_upMe',c_upMe:'c_up',c_dizzy:'c_dizzyMe',c_dizzyMe:'c_dizzy'};
@@ -2641,9 +2642,10 @@ $('mpHs').onclick=()=>{if(!complete()){mpMsg('mpNb',1);return}audio.click();mpHo
 $('mpX').onclick=()=>{if(P.busy>time)return;audio.click();if(NET.p||NET.c){mpClose('');return}$('mp').className='';$('play_').className='on';P.lk=0;pickFoe(0,true)};
 $('mpIv').onclick=async()=>{audio.click();const u=GH+'#s='+NET.code;try{await navigator.clipboard.writeText(u);mpMsg('mpLk')}catch{mpMsg('mpW')}};
 $('pMulti').onclick=()=>{if(P.busy>time)return;P.busy=time+.5;audio.click();openMp()};
+if(!MPON){$('pMulti').style.display='none';$('mp').style.display='none'}
 addEventListener('pagehide',()=>{if(NET.c)nsend(['bye'])});
 /* links: #p= traz progresso, #s= entra direto na sala */
-{let hs='';try{hs=location.hash}catch{}const m=/^#(p|s)=(.+)/.exec(hs);if(m){const i=setInterval(()=>{if(mode!='menu')return;clearInterval(i);if(m[1]=='p'){openPg().then(()=>pgTry(m[2]))}else{try{history.replaceState(null,'',location.pathname)}catch{}P.mpGo=m[2].slice(0,8);enterPlay()}},300)}}
+{let hs='';try{hs=location.hash}catch{}const m=/^#(p|s)=(.+)/.exec(hs);if(m){const i=setInterval(()=>{if(mode!='menu')return;clearInterval(i);if(m[1]=='p'){openPg().then(()=>pgTry(m[2]))}else if(MPON){try{history.replaceState(null,'',location.pathname)}catch{}P.mpGo=m[2].slice(0,8);enterPlay()}},300)}}
 for(const e of document.querySelectorAll('[data-t^=pg],[data-t^=mp]'))e.textContent=t(e.dataset.t);
 
 function step(dt){if(mode=='fight')dt*=X.ts||1;
