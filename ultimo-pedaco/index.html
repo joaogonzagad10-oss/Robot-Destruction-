@@ -42,7 +42,7 @@ footer{background:var(--cafe);color:var(--creme);padding:26px 20px;text-align:ce
 </style></head><body>
 <header class="topo"><div><h1><img src="logo.png" alt="Último Pedaço"></h1>
 <p>Você cozinha. O Caramelo dirige. O trailer vai ficando pela estrada.</p>
-<a class="b" href="jogo.html">Jogar grátis</a></div></header>
+<a class="b" href="jogo.html?v=051">Jogar grátis</a></div></header>
 <div class="toldo"></div>
 <main>
 <div class="w" style="padding-top:28px">
@@ -54,7 +54,7 @@ footer{background:var(--cafe);color:var(--creme);padding:26px 20px;text-align:ce
 <section class="w filme"><video src="trailer.mp4" poster="trailer.jpg" controls playsinline preload="none" aria-label="Trailer do jogo"></video>
 <div><h2>16 dias de estrada</h2><ul><li>Lugares novos pelo caminho, até festa junina</li><li>Receitas que vão ficando mais difíceis</li><li>Loja com carros, pinturas, buzinas e enfeites</li><li>Ajudantes para a cozinha e conquistas</li></ul>
 <p style="margin-bottom:26px">Roda no celular e no computador, sem baixar nada. O progresso fica salvo no seu aparelho.</p>
-<a class="b" href="jogo.html">Jogar grátis</a></div></section>
+<a class="b" href="jogo.html?v=051">Jogar grátis</a></div></section>
 </main>
 <footer>Último Pedaço. Voz do trailer: elevenlabs.io</footer>
-</body></html>
+<script>document.querySelectorAll('a.b').forEach(a=>a.addEventListener("click",()=>{a.href="jogo.html?v="+Date.now()}))</script></body></html>
