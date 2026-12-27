@@ -19,10 +19,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
 
 <style>
 #ini{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px 9vh;text-align:center;width:100%}
+#cg{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;background:radial-gradient(circle at 50% 46%,#ffe39a 0,#ffb84d 24%,#ee7f38 58%,#a93b1c 100%);transition:opacity .5s}#cg h1{position:static;font-size:min(15.5vw,25vh,110px);margin-bottom:12vh;transform-origin:50% 50%}#ini #initx{position:relative}
 #ini b{font:400 clamp(20px,5vmin,30px)/1.1 "Bowlby One",Impact,sans-serif;color:#fff;text-shadow:0 3px 0 #7a2a12,0 0 24px #7a2a12;animation:pul 1.3s ease-in-out infinite}
 @keyframes pul{50%{transform:scale(1.06)}}
 </style>
-<button id="ini"><b id="initx">Carregando…</b></button>
+<button id="ini"><i id="cg"></i><b id="initx">Carregando…</b></button>
 
 <style>
 #menu{position:fixed;inset:0;pointer-events:none;transition:opacity .3s,transform .4s}
@@ -112,7 +113,7 @@ input[type=range]{width:min(44%,220px);height:44px;accent-color:var(--am)}
 <div class="ln"><span>Peças caem sozinhas<small>No menu, de vez em quando</small></span><button class="tg" data-t="cai" aria-label="Peças caem sozinhas"></button></div>
 <div class="ln"><span>Tela cheia</span><button class="bt" id="tc">Ligar</button></div>
 <div class="ln"><span>Apagar progresso<small>Moedas e compras voltam do zero</small></span><button class="bt pg" id="ap">Apagar</button></div>
-<p style="padding-top:14px;color:#c3d5cc;font-weight:500">Último Pedaço 0.5.0</p></div></section>
+<p style="padding-top:14px;color:#c3d5cc;font-weight:500">Último Pedaço 0.5.1</p></div></section>
 <style>
 #rotas{width:100%;left:0;box-shadow:none}#rotas .g{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;padding:4px 14px 22px;align-content:start;grid-auto-rows:max-content;touch-action:pan-y}
 @media(orientation:portrait){#rotas{top:0}body:has(#rotas:not(.off)) #hud{right:74px;top:13px}}
@@ -981,7 +982,8 @@ function desenha(){const p=H0>W0;let cw=W0,ch=H0,cy=0;if((tela_=='loja'||tela_==
  const c=cw<W0||ch<H0;rend.setScissorTest(c);if(c)rend.setScissor(0,cy,cw,ch);rend.render(cena,cam);}
 function laco(t){if(!foto)requestAnimationFrame(laco);const re=(t-ult)/1000,dt=Math.min(.05,re||.016);ult=t;if(pausado){return}passo(dt);camera(dt);desenha();
  nq++;tq+=re;if(tq>1){const f=nq/tq;if(S.cfg.fps)$('fps').textContent=Math.round(f)+' FPS';if(tq<1.6&&tempo>6&&tela_!='rotas'){lento=f<33?lento+1:0;if(lento>=5&&esc>.9){esc=.86;lento=0;tam()}}nq=tq=0}}
-setTimeout(async()=>{gravaMusica();await fotos();luz('tarde');troca();hud();ajustes();tam();rend.compile(cena,cam);$('initx').textContent='Toque pra dar partida';poeChapeu();conqAviso_();if(devolvi){salvar();hud();setTimeout(()=>aviso('+'+devolvi+' moedas<small>As buzinas saíram da loja e eu devolvi o dinheiro</small>'),9000)}
+$('cg').append(document.querySelector('h1:not(#cg h1)').cloneNode(true));
+setTimeout(async()=>{gravaMusica();await fotos();luz('tarde');troca();hud();ajustes();tam();rend.compile(cena,cam);{let n=4;const f=()=>{if(n--)return requestAnimationFrame(f);const c=$('cg');c.style.opacity=0;setTimeout(()=>c.remove(),520);$('initx').textContent='Toque pra dar partida'};f()}poeChapeu();conqAviso_();if(devolvi){salvar();hud();setTimeout(()=>aviso('+'+devolvi+' moedas<small>As buzinas saíram da loja e eu devolvi o dinheiro</small>'),9000)}
  window.__t={zoom:()=>{cam.position.set(reb.bx,2.0,-3.2);cam.lookAt(reb.bx,1.88,1);cam.fov=H0>W0?64:31;cam.updateProjectionMatrix();rend.render(cena,cam)},loja,FASES,PR,COM,certo,tuto,vp:(x,y)=>{vp.set(x,y,-.15);reb.localToWorld(vp);vp.project(cam);return[(vp.x+1)/2*W0,(1-vp.y)/2*H0]},passo,camera,cria,estado,junta2,entrega,afrouxa,acontece,get reb(){return reb},toque,r:desenha,info:rend.info,arranca,remonta,comeca,S,get G(){return G},get carro(){return carro},para:()=>foto=true,vai};requestAnimationFrame(laco)},30);
 }
 </script></body></html>
