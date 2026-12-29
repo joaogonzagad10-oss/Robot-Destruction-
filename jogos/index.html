@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zonolox Studios: jogos</title>
+<meta name="description" content="Todos os jogos da Zonolox Studios num lugar só. Escolha um e jogue de graça, direto no navegador."><meta property="og:type" content="website"><meta property="og:title" content="Zonolox Studios"><meta property="og:description" content="Todos os jogos da Zonolox Studios num lugar só. Escolha um e jogue de graça, direto no navegador."><meta property="og:url" content="https://joaogonzagad10-oss.github.io/Robot-Destruction-/jogos/"><meta property="og:image" content="https://joaogonzagad10-oss.github.io/Robot-Destruction-/jogos/capa.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0b10">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Onest:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0b0b10;color:#f6f4ef;-webkit-text-size-adjust:100%}
+body{min-height:100dvh;font:400 16px/1.45 Onest,system-ui,sans-serif;background:var(--bg,#12324a);transition:background-color .7s}
+main{max-width:560px;margin:0 auto;padding:max(30px,env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom))}
+h1{font:800 clamp(34px,11.4vw,62px)/.95 Unbounded,system-ui,sans-serif;letter-spacing:-.045em}
+h1 small{display:block;font-weight:500;font-size:.36em;letter-spacing:.01em;margin-top:10px}
+header p{margin:14px 0 24px;color:#ffffffc8;max-width:34ch}
+ul{list-style:none;display:grid;gap:20px}
+a{display:block;color:inherit;text-decoration:none;background:#0b0b10;border-radius:18px;overflow:hidden;transition:transform .16s}
+a:active{transform:scale(.98)}a:focus-visible{outline:3px solid var(--c);outline-offset:4px}
+img{display:block;width:100%;height:auto}
+.p{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 14px 16px 16px}
+h2{font:600 18px/1.2 Onest,system-ui,sans-serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2 span{font-size:12px;line-height:1;padding:4px 7px;border-radius:6px;color:#0b0b10;background:var(--c)}
+.p p{font-size:14.5px;line-height:1.35;color:#c9c7c1;margin-top:4px}
+b{flex:none;font-weight:600;font-size:16px;line-height:46px;padding:0 20px;border-radius:12px;color:#0b0b10;background:var(--c)}
+footer{margin-top:28px;color:#ffffffb0;font-size:14px}
+@media(hover:hover){a:hover{transform:translateY(-3px)}}
+@media(min-width:900px){main{max-width:1080px;padding-top:56px}ul{grid-template-columns:1fr 1fr;gap:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<header><h1>Zonolox<small>Studios</small></h1><p>Escolha um jogo e toque. Todos são de graça e abrem no navegador, sem baixar nada.</p></header>
+<ul>
+<li><a href="../maracubo/" style="--c:#ffc83c" data-bg="#12324a">
+<img src="maracubo.jpg" width="960" height="504" alt="Capa do jogo Maracubo" fetchpriority="high">
+<div class="p"><div><h2>Maracubo<span>Novo</span></h2><p>Explore, construa e sobreviva num mundo de blocos bem brasileiro.</p></div><b>Jogar</b></div></a></li>
+<li><a href="../ultimo-pedaco/" style="--c:#ff9a2e" data-bg="#4a2208">
+<img src="ultimo-pedaco.jpg" width="960" height="504" alt="Capa do jogo Último Pedaço" loading="lazy">
+<div class="p"><div><h2>Último Pedaço</h2><p>Cozinhe num trailer que está desmontando, com o Caramelo no volante.</p></div><b>Jogar</b></div></a></li>
+<li><a href="../descarrilado/" style="--c:#f0dfb8" data-bg="#33200f">
+<img src="descarrilado.jpg" width="960" height="504" alt="Capa do jogo Descarrilado" loading="lazy">
+<div class="p"><div><h2>Descarrilado</h2><p>Você tem 4 rodas. A mina quer todas.</p></div><b>Jogar</b></div></a></li>
+<li><a href="../site/" style="--c:#ff5a48" data-bg="#3a0d10">
+<img src="robot.jpg" width="960" height="504" alt="Capa do jogo Robot in Destruction" loading="lazy">
+<div class="p"><div><h2>Robot in Destruction</h2><p>Monte seu robô, suba no ringue e arranque peça por peça.</p></div><b>Jogar</b></div></a></li>
+</ul>
+<footer>Melhor com o celular deitado.</footer>
+</main><script>
+// o fundo acompanha a cor do jogo que está na tela
+(()=>{const l=[...document.querySelectorAll('a[data-bg]')];let q=0;const f=()=>{q=0;const m=innerHeight*.45;let b=l[0],d=1e9;for(const a of l){const r=a.getBoundingClientRect(),v=Math.abs(r.top+r.height/2-m);if(v<d-1){d=v;b=a;}}if(scrollY<20)b=l[0];else if(scrollY+innerHeight>document.documentElement.scrollHeight-20)b=l[l.length-1];document.body.style.setProperty('--bg',b.dataset.bg);};addEventListener('scroll',()=>{q=q||requestAnimationFrame(f);},{passive:true});f();})();
+</script></body></html>
